@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIVID ROOMS — Premium Interior Architecture</title>
+    <!-- Google Fonts for Luxury Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Global Resets & Custom Variables --- */
+        :root {
+            --bg-color: #fcfbfa;       /* Premium warm gallery white */
+            --accent-dark: #1a1a1a;    /* Deep architectural charcoal */
+            --accent-muted: #707070;   /* Clean luxury text gray */
+            --card-bg: #ffffff;
+            --border-color: #e5e2dd;
+            --serif-font: 'Playfair Display', serif;
+            --sans-font: 'Plus Jakarta Sans', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--accent-dark);
+            font-family: var(--sans-font);
+            overflow-x: hidden;
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(252, 251, 250, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--serif-font);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--accent-dark);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--accent-dark);
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-nav {
+            text-decoration: none;
+            border: 1px solid var(--accent-dark);
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-nav:hover {
+            background-color: var(--accent-dark);
+            color: var(--bg-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 140px 40px 60px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent-muted);
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: var(--serif-font);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 30px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--accent-muted);
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-dark);
+            color: var(--bg-color);
+            text-decoration: none;
+            padding: 16px 32px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 1px solid transparent;
+            color: var(--accent-dark);
+            text-decoration: none;
+            padding: 16px 32px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- Infinite Text Marquee --- */
+        .marquee {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            width: 100vw;
+            overflow: hidden;
+            background: var(--accent-dark);
+            color: var(--bg-color);
+            padding: 14px 0;
+            transform: rotate(-1deg);
+        }
+
+        .marquee-inner {
+            display: flex;
+            width: max-content;
+            animation: marqueeAnimation 25s linear infinite;
+        }
+
+        .marquee-inner span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            padding-right: 40px;
+        }
+
+        @keyframes marqueeAnimation {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        /* --- Section Formatting Headers --- */
+        .section-header {
+            max-width: 1400px;
+            margin: 0 auto 50px auto;
+            padding: 0 40px;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-muted);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-family: var(--serif-font);
+            font-size: 2.2rem;
+            font-weight: 500;
+        }
+
+        /* --- Portfolio Grid Section --- */
+        .portfolio-section {
+            padding: 100px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .portfolio-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .portfolio-card:hover .card-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .card-info {
+            padding: 30px;
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--accent-muted);
+            letter-spacing: 1.5px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .card-info h3 {
+            font-family: var(--serif-font);
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .specs {
+            font-size: 0.9rem;
+            color: var(--accent-muted);
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-dark);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: var(--transition-smooth);
+        }
+
+        .card-link:hover {
+            letter-spacing: 2px;
+        }
+
+        /* --- Stats Bar --- */
+        .stats-bar {
+            background-color: var(--accent-dark);
+            color: var(--bg-color);
+            padding: 60px 40px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-family: var(--serif-font);
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+
+        /* --- Philosophy / Features Section --- */
+        .philosophy-section {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .feature-box {
+            padding: 20px 0;
+        }
+
+        .feature-box .icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-box h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .feature-box p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--accent-muted);
+        }
+
+        /* --- Testimonials Section --- */
+        .testimonials-section {
+            padding: 100px 0;
+            background-color: #f7f5f0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .review-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stars {
+            color: #c9a054;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .quote {
+            font-family: var(--serif-font);
+            font-size: 1.2rem;
+            line-height: 1.6;
+            font-style: italic;
+            color: var(--accent-dark);
+            margin-bottom: 30px;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            background-color: #e5e2dd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .author h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .author span {
+            font-size: 0.8rem;
+            color: var(--accent-muted);
+        }
+
+        /* --- Contact & CTA Section --- */
+        .cta-section {
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .cta-container {
+            background-color: var(--accent-dark);
+            color: var(--bg-color);
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .cta-info h2 {
+            font-family: var(--serif-font);
+            font-size: 2.5rem;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .cta-info p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .contact-methods a {
+            display: block;
+            color: var(--bg-color);
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .cta-form-wrapper {
+            background-color: var(--card-bg);
+            padding: 40px;
+            color: var(--accent-dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            font-family: var(--sans-font);
+            font-size: 0.95rem;
+            background-color: var(--bg-color);
+            color: var(--accent-dark);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: 1px solid var(--accent-dark);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent-dark);
+            color: var(--bg-color);
+            border: none;
+            padding: 16px;
+            font-family: var(--sans-font);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #111;
+            color: #888;
+            padding: 80px 40px 40px 40px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-top {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .logo {
+            color: var(--bg-color);
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 400px;
+        }
+
+        .footer-links h4 {
+            color: var(--bg-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--bg-color);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid #222;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        /* --- Responsive Layout Configurations --- */
+        @media(max-width: 992px) {
+            .cta-container {
+                grid-template-columns: 1fr;
+            }
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .navbar .nav-links, .navbar .btn-nav {
+                display: none; /* Simplifies layout for showcase presentations */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header id="mainHeader">
+        <nav class="navbar">
+            <a href="#" class="logo">VIVID ROOMS</a>
+            <ul class="nav-links">
+                <li><a href="#spaces">Spaces</a></li>
+                <li><a href="#philosophy">Philosophy</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn-nav">Book Consultation</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="subtitle">Bespoke Living Concepts</span>
+            <h1>CRAFTING SPACIAL ELEGANCE</h1>
+            <p>We blend minimalist architectural lines with organic textures to design spaces that evoke luxury, tranquility, and functional timelessness.</p>
+            <div class="hero-buttons">
+                <a href="#spaces" class="btn-primary">Explore Portfolio</a>
+                <a href="#contact" class="btn-secondary">Get In Touch →</a>
+            </div>
+        </div>
+        <!-- Infinite Horizontal Marquee Tagline -->
+        <div class="marquee">
+            <div class="marquee-inner">
+                <span>MINIMALIST APARTMENTS ✦ MODERN KITCHENS ✦ LUXURY LOUNGES ✦ CONCEPT STUDIOS ✦ EXECUTIVE SUITES ✦ </span>
+                <span>MINIMALIST APARTMENTS ✦ MODERN KITCHENS ✦ LUXURY LOUNGES ✦ CONCEPT STUDIOS ✦ EXECUTIVE SUITES ✦ </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Spaces Section -->
+    <section id="spaces" class="portfolio-section">
+        <div class="section-header">
+            <span class="tag">Our Curation</span>
+            <h2>SIGNATURE SPACES</h2>
+        </div>
+        
+        <div class="portfolio-grid">
+            <!-- Space Card 1 -->
+            <div class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Minimalist Living Area">
+                </div>
+                <div class="card-info">
+                    <span class="card-tag">Living · Premium</span>
+                    <h3>The Serene Lounge</h3>
+                    <p class="specs">Nordic Oak · Travertine · Linen Textiles</p>
+                    <a href="#contact" class="card-link">Inquire Space →</a>
+                </div>
+            </div>
+
+            <!-- Space Card 2 -->
+            <div class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Modern Culinary Space">
+                </div>
+                <div class="card-info">
+                    <span class="card-tag">Kitchen · Bespoke</span>
+                    <h3>Monolithic Culinary</h3>
+                    <p class="specs">Calacatta Marble · Matte Carbon Finishes</p>
+                    <a href="#contact" class="card-link">Inquire Space →</a>
+                </div>
+            </div>
+
+            <!-- Space Card 3 -->
+            <div class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80" alt="Luxury Master Suite">
+                </div>
+                <div class="card-info">
+                    <span class="card-tag">Bedroom · Suite</span>
+                    <h3>The Zenith Suite</h3>
+                    <p class="specs">Integrated Accents · Raw Clay Plaster</p>
+                    <a href="#contact" class="card-link">Inquire Space →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="stat-item"><h3>15+</h3><p>Years Designing</p></div>
+        <div class="stat-item"><h3>420+</h3><p>Spaces Transformed</p></div>
+        <div class="stat-item"><h3>24</h3><p>Design Awards</p></div>
+        <div class="stat-item"><h3>100%</h3><p>Premium Execution</p></div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="philosophy-section">
+        <div class="section-header">
+            <span class="tag">Why Vivid Rooms</span>
+            <h2>OUR GUIDING PRINCIPLES</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="icon">📐</div>
+                <h3>Spatial Integrity</h3>
+                <p>We respect the structural footprint of every room, focusing on structural layouts that feel open, fluid, and brilliantly illuminated by natural light.</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon">🌿</div>
+                <h3>Noble Materials</h3>
+                <p>We exclusively source authentic, sustainably processed elements like brushed brass, raw masonry, genuine marble, and rich native timbers.</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon">🛎️</div>
+                <h3>Turnkey Curation</h3>
+                <p>From initial structural sketches to the placement of custom art pieces, our designers handle everything flawlessly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="section-header">
+            <span class="tag">Client Reviews</span>
+            <h2>WHAT CLIENTS EXPERIENCED</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="quote">"Vivid Rooms turned our penthouses into an architectural masterpiece. The clean lines and selection of textures exceeded our grandest expectations."</p>
+                <div class="author">
+                    <div class="avatar">E</div>
+                    <div>
+                        <h4>Elena R.</h4>
+                        <span>Bel Air Penthouse Owner</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="quote">"The attention to material pairings is remarkable. They don't just decorate rooms; they curate a bespoke sensory atmosphere that feels serene."</p>
+                <div class="author">
+                    <div class="avatar">A</div>
+                    <div>
+                        <h4>Arthur M.</h4>
+                        <span>Creative Studio Director</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action & Form Section -->
+    <section id="contact" class="cta-section">
+        <div class="cta-container">
+            <div class="cta-info">
+                <h2>READY TO DESIGN YOUR SANCTUARY?</h2>
+                <p>Reach out to schedule an in-person or digital design consultation. Let's construct an environment tailored perfectly to your lifestyle.</p>
+                <div class="contact-methods">
+                    <a href="tel:+18005559876">Call: +1 (800) 555-9876</a>
+                    <a href="mailto:studios@vividrooms.com">Email: studios@vividrooms.com</a>
+                </div>
+            </div>
+            <div class="cta-form-wrapper">
+                <form id="consultationForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" required placeholder="johndoe@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="spaceType">Space Focus</label>
+                        <select id="spaceType">
+                            <option value="residential">Full Residential Home</option>
+                            <option value="kitchen">Bespoke Culinary/Kitchen</option>
+                            <option value="commercial">Commercial/Executive Office</option>
+                            <option value="other">Single Room Concept</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">Request Consultation →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="logo">VIVID ROOMS</span>
+                <p>Curating spatial narratives that balance modern architectural design with genuine, everyday comfort. Established 2011.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Design Hubs</h4>
+                <ul>
+                    <li><a href="#">New York Studio</a></li>
+                    <li><a href="#">London Atelier</a></li>
+                    <li><a href="#">Milan Showroom</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Hours</h4>
+                <ul>
+                    <li>Mon–Fri: 9am – 6pm</li>
+                    <li>Saturday: 10am – 4pm</li>
+                    <li>Sunday: Closed</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Vivid Rooms Inc. Made for Web AI Presentation.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dynamic Interactions for Vivid Rooms
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Smooth Header Shrink Scroll Effect
+            const header = document.getElementById('mainHeader');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.style.backgroundColor = 'rgba(252, 251, 250, 0.95)';
+                    header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.04)';
+                } else {
+                    header.style.backgroundColor = 'rgba(252, 251, 250, 0.85)';
+                    header.style.boxShadow = 'none';
+                }
+            });
+
+            // 2. Interactive Form Submission Simulation
+            const form = document.getElementById('consultationForm');
+            
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent standard page refreshing
+                
+                const nameInput = document.getElementById('name').value;
+                const spaceChoice = document.getElementById('spaceType').options[document.getElementById('spaceType').selectedIndex].text;
+                
+                // Transform form container into a beautiful success screen
+                const formWrapper = document.querySelector('.cta-form-wrapper');
+                formWrapper.style.transition = 'all 0.6s ease';
+                formWrapper.style.opacity = '0';
+                
+                setTimeout(() => {
+                    formWrapper.innerHTML = `
+                        <div style="text-align: center; padding: 40px 20px;">
+                            <div style="font-size: 3rem; margin-bottom: 20px;">✓</div>
+                            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 15px;">Thank you, ${nameInput}</h3>
+                            <p style="color: #707070; line-height: 1.6; font-size: 0.95rem;">
+                                Our principal design atelier has received your inquiry for a <strong>${spaceChoice}</strong> design layout. We will review our availability and contact you within 24 hours.
+                            </p>
+                        </div>
+                    `;
+                    formWrapper.style.opacity = '1';
+                }, 600);
+            });
+
+            // 3. Subtle Portfolio Hover Accent Border
+            const cards = document.querySelectorAll('.portfolio-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.borderColor = '#1a1a1a';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.borderColor = '#e5e2dd';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
